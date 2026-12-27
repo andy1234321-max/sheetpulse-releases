@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SheetPulse 表清 - 本地表格隐私脱敏 · 多表对齐合并 · 批量 PDF 提取工具</title>
+  <style>
+    :root {
+      --bg: #0B0F17; --card: #111722; --card-2: #161E2D;
+      --border: rgba(255,255,255,0.09); --text: #F2F5F9; --muted: #94A0B5;
+      --green: #22C55E; --blue: #3B82F6; --red: #E63B2E;
+      --font: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.65; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 48px 24px 72px; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(34,197,94,0.14); color: #86EFAC; font-size: 12px; font-weight: 700; border: 1px solid rgba(34,197,94,0.3); }
+    h1 { font-size: 42px; line-height: 1.2; margin: 18px 0 14px; letter-spacing: -0.02em; }
+    .sub { font-size: 17px; color: var(--muted); max-width: 720px; margin-bottom: 28px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 700; font-size: 14.5px; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--card); transition: 0.15s; cursor: pointer; }
+    .btn-primary { background: var(--blue); border-color: transparent; color: #fff; }
+    .btn-green { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.4); color: #86EFAC; }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .price-val { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 6px 0 8px; }
+    .foot { border-top: 1px solid var(--border); padding-top: 22px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .foot a { color: #93C5FD; text-decoration: none; }
+    @media (max-width: 760px) { .grid, .price-grid { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">ANDY STUDIO · v1.0.0 · 100% 本地离线优先</span>
+    <h1>SheetPulse · 表清</h1>
+    <p class="sub">给普通职场人的桌面表格清洗利器：发给 AI 或外协前一键脱敏客户手机/邮箱/身份证/银行卡；多份不同表头顺序的 Excel 自动对齐合并去重；批量 PDF 报价单与发票一键提取转 Excel。</p>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" id="btnWinSetup" href="#">下载 Windows 安装版 (.exe)</a>
+      <a class="btn" id="btnWinZip" href="#">Windows 免安装便携版 (.zip)</a>
+      <a class="btn" id="btnMacDmg" href="#">下载 macOS Apple Silicon (.dmg)</a>
+      <a class="btn btn-green" id="btnQuark" href="#">国内夸克网盘高速分流</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>一键隐私脱敏</h3>
+        <p>本地识别手机号、18 位身份证、邮箱、银行卡号、金额及自定义客户代号，支持预览对照与一键导出，原文件永不被修改。</p>
+      </div>
+      <div class="card">
+        <h3>多表对齐合并去重</h3>
+        <p>各区域报表的表头顺序不同也没关系，自动取表头并集、过滤空行、记录来源文件，并可按指定列或整行精准去重。</p>
+      </div>
+      <div class="card">
+        <h3>PDF 批量提取转表</h3>
+        <p>免 API 本地正则极速抓取单号、日期、金额、税率与联系方式；需要拆解复杂明细行时，可选自备 AI Key（BYOK）。</p>
+      </div>
+    </div>
+
+    <div class="price-grid">
+      <div class="card">
+        <div style="font-weight:700;color:#86EFAC;">个人买断版 · 早鸟特惠</div>
+        <div class="price-val">¥69 <span style="font-size:14px;color:var(--muted);font-weight:400;">/ 一次买断</span></div>
+        <p>可免费试用 5 次真实文件处理任务（纯文本粘贴脱敏长期免费）。激活后支持 2 台设备永久使用，离线验签无需联网。</p>
+      </div>
+      <div class="card">
+        <div style="font-weight:700;color:#93C5FD;">团队买断版</div>
+        <div class="price-val">¥349 <span style="font-size:14px;color:var(--muted);font-weight:400;">/ 5 台设备</span></div>
+        <p>适合销售内勤、财务对账、采购比价小团队共享使用，数据 100% 留存各自电脑本地，杜绝表格外泄风险。</p>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div>© 2026 ANDY STUDIO · SheetPulse 表清</div>
+      <div><a href="./legal.html">隐私说明与免责条款</a></div>
+    </div>
+  </div>
+  <script>
+    const DOWNLOAD_URLS = {
+      winSetup: 'https://github.com/andy1234321-max/sheetpulse-releases/releases/download/v1.0.0/SheetPulse-Setup-1.0.0.exe',
+      winZip: 'https://github.com/andy1234321-max/sheetpulse-releases/releases/download/v1.0.0/SheetPulse-1.0.0-win-x64.zip',
+      macDmg: 'https://github.com/andy1234321-max/sheetpulse-releases/releases/download/v1.0.0/SheetPulse-1.0.0-arm64.dmg',
+      quark: 'https://pan.quark.cn/s/c046ec7990d3'
+    };
+    document.getElementById('btnWinSetup').href = DOWNLOAD_URLS.winSetup;
+    document.getElementById('btnWinZip').href = DOWNLOAD_URLS.winZip;
+    document.getElementById('btnMacDmg').href = DOWNLOAD_URLS.macDmg;
+    document.getElementById('btnQuark').href = DOWNLOAD_URLS.quark;
+  </script>
+</body>
+</html>
